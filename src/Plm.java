@@ -1,0 +1,89 @@
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class Plm {
+	
+
+	public static void main(String[] args) {
+		
+		//Variables
+		Scanner scan = new Scanner(System.in);
+		String answerForEach;
+ 		Map<Integer, Map<String, Object>> planes = new HashMap<>();
+
+		
+		// Registration of the various aircraft and their specifications
+		Map<String, Object> a320 = new HashMap<>();
+		a320.put("programme", "A320");
+		a320.put("phase", "En service");
+		a320.put("type", "Transport de passagers");
+		
+		Map<String, Object> a400M = new HashMap<>();
+		a400M.put("programme", "A400M");
+		a400M.put("phase", "En service");
+		a400M.put("type", "Militaire");
+		
+		Map<String, Object> a380 = new HashMap<>();
+		a380.put("programme", "A380");
+		a380.put("phase", "Construction");
+		a380.put("type", "Transport de passagers");
+
+		Map<String, Object> a300 = new HashMap<>();
+		a300.put("programme", "A300");
+		a300.put("phase", "Cloturé");
+		a300.put("type", "Transport de passagers");
+		
+		Map<String, Object> a321P2F = new HashMap<>();
+		a321P2F.put("programme", "A321P2F");
+		a321P2F.put("phase", "En service");
+		a321P2F.put("type", "Frêt");
+		
+		Map<String, Object> acj319 = new HashMap<>();
+		acj319.put("programme", "ACJ319");
+		acj319.put("phase", "Conception");
+		acj319.put("type", "Avion d'affaires");
+		
+		Map<String, Object> a322P2F = new HashMap<>();
+		a322P2F.put("programme", "A322P2F");
+		a322P2F.put("phase", "Conception");
+		a322P2F.put("type", "Frêt");
+		
+		Map<String, Object> a390 = new HashMap<>();
+		a390.put("programme", "A390");
+		a390.put("phase", "Définition");
+		a390.put("type", "Avion d'affaires");
+		
+		Map<String, Object> a420M = new HashMap<>();
+		a420M.put("programme", "A420M");
+		a420M.put("phase", "Etude");
+		a420M.put("type", "Militaire");
+		
+		//Added each plane in planes hashMap<>()
+		planes.put(1, a320);
+		planes.put(2, a400M);
+		planes.put(3, a380);
+		planes.put(4, a300);
+		planes.put(5, a321P2F);
+		planes.put(6, acj319);
+		planes.put(7, a322P2F);
+		planes.put(8, a390);
+		planes.put(9, a420M);
+		
+		
+		// display method by a for each loop
+		
+		
+		
+		// display method by StringBuilder
+		
+		// display method by a toString() method
+		
+		// display method by a classical for loop
+		
+		// display method by a while loop + Iterator
+		
+		// display method by a lambda 
+	}
+
+}
