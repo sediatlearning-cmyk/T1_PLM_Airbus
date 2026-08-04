@@ -80,8 +80,19 @@ public class Plm {
 					!answerForEach.equalsIgnoreCase("non")&&
 					!answerForEach.equalsIgnoreCase("n"));
 		
-		// display method by for each loop
-		
+		// display method by a for each loop with entrySet()
+				 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
+					 for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+						 
+						 System.out.println(plane);
+					 }
+				 }
+				 else {
+					 
+					 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+					 System.out.println("Programme terminé.");
+				 }
+
 		// display method by StringBuilder
 		
 		// display method by a toString() method
