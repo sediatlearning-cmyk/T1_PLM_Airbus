@@ -70,10 +70,17 @@ public class Plm {
 		planes.put(8, a390);
 		planes.put(9, a420M);
 		
+		do {
+			
+			System.out.println("Voulez vous voir la liste des avions");
+			answerForEach = scan.nextLine();
+			
+			} while (!answerForEach.equalsIgnoreCase("oui") &&
+					!answerForEach.equalsIgnoreCase("o") &&
+					!answerForEach.equalsIgnoreCase("non")&&
+					!answerForEach.equalsIgnoreCase("n"));
 		
-		// display method by a for each loop
-		
-		
+		// display method by for each loop
 		
 		// display method by StringBuilder
 		
