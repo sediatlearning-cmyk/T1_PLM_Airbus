@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Scanner;
 
 public class Plm {
@@ -81,17 +82,32 @@ public class Plm {
 					!answerForEach.equalsIgnoreCase("n"));
 		
 		// display method by a for each loop with entrySet()
+//				 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
+//					 for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+//						 
+//						 System.out.println(plane);
+//					 }
+//				 }
+//				 else {
+//					 
+//					 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//					 System.out.println("Programme terminé.");
+//				 }
+				 
+
+		// display method by a for each loop with keySet()
 				 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
-					 for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+					 for (Integer plane : planes.keySet()) {
 						 
-						 System.out.println(plane);
+						 System.out.print(plane);
+						 System.out.println(planes.get(plane));
 					 }
 				 }
 				 else {
-					 
 					 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 					 System.out.println("Programme terminé.");
 				 }
+						 		 
 
 		// display method by StringBuilder
 		
