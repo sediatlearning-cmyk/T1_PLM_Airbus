@@ -105,20 +105,41 @@ public class Plm {
 //				 }
 //				 
 		// display method by a for each loop with entrySet() in loop and with planes.values() in the display
-		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-				System.out.print(plane.getKey());
-				System.out.println(planes.values());
-			}
-		} else {
-			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
-			System.out.println("Programme terminé.");
-		}
+//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+//				System.out.print(plane.getKey());
+//				System.out.println(planes.values());
+//			}
+//		} else {
+//			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//			System.out.println("Programme terminé.");
+//		}
 
 		// display method by StringBuilder
-
+//		StringBuilder stringBuilder = new StringBuilder();
+//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+//				stringBuilder.append(plane.getKey());
+//				stringBuilder.append(plane.getValue());
+//				stringBuilder.append("\n");
+//				
+//			}
+//			System.out.println(stringBuilder.toString());
+//		} else {
+//		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//		System.out.println("Programme terminé.");
+//		}
+		
 		// display method by a toString() method
-
+		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+				System.out.println(plane.toString());
+			}
+		} else {
+		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+		System.out.println("Programme terminé.");
+		}
+		
 		// display method by a classical for loop
 
 		// display method by a while loop + Iterator
