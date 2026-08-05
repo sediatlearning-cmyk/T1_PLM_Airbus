@@ -134,16 +134,30 @@ public class Plm {
 //		}
 
 		// display method by a toString() method
-		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-				System.out.println(plane.toString());
-			}
-		} else {
-		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
-		System.out.println("Programme terminé.");
-		}
+//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+//				System.out.println(plane.toString());
+//			}
+//		} else {
+//		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//		System.out.println("Programme terminé.");
+//		}
 
 		// display method by a while loop + Iterator
+		
+		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+			Iterator<Map.Entry<Integer, Map<String, Object>>> iterator = planes.entrySet().iterator();
+			
+			while(iterator.hasNext()) {
+				Map.Entry<Integer,Map<String, Object>> entry = iterator.next();
+				System.out.print(entry.getKey());
+				System.out.println(entry.getValue());
+				
+			}
+		} else {
+			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+			System.out.println("Programme terminé.");
+		}
 		
 		// display method by a lambda
 		
