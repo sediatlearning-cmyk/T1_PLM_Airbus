@@ -78,86 +78,86 @@ public class Plm {
 		} while (!answerForEach.equalsIgnoreCase("oui") && !answerForEach.equalsIgnoreCase("o")
 				&& !answerForEach.equalsIgnoreCase("non") && !answerForEach.equalsIgnoreCase("n"));
 
-		// display method by a for each loop with entrySet()
-//				 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
-//					 for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-//						 
-//						 System.out.println(plane);
-//					 }
-//				 }
-//				 else {
+	// display method by a for each loop with entrySet()
+//			 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
+//				 for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
 //					 
-//					 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
-//					 System.out.println("Programme terminé.");
+//					 System.out.println(plane);
 //				 }
+//			 }
+//			 else {
+//				 
+//				 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//				 System.out.println("Programme terminé.");
+//			 }
 
-		// display method by a for each loop with keySet()
-//				 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
-//					 for (Integer plane : planes.keySet()) {
-//						 
-//						 System.out.print(plane);
-//						 System.out.println(planes.get(plane));
-//					 }
+	// display method by a for each loop with keySet()
+//			 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
+//				 for (Integer plane : planes.keySet()) {
+//					 
+//					 System.out.print(plane);
+//					 System.out.println(planes.get(plane));
 //				 }
-//				 else {
-//					 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
-//					 System.out.println("Programme terminé.");
-//				 }
+//			 }
+//			 else {
+//				 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//				 System.out.println("Programme terminé.");
+//			 }
 				 
-		// display method by a for each loop with entrySet() in loop and with
-		// planes.values() in the display
-//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-//			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-//				System.out.print(plane.getKey());
-//				System.out.println(planes.values());
+	// display method by a for each loop with entrySet() in loop and with
+	// planes.values() in the display
+//			if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//				for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+//					System.out.print(plane.getKey());
+//					System.out.println(planes.values());
+//				}
+//			} else {
+//				System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//				System.out.println("Programme terminé.");
 //			}
-//		} else {
+
+	// display method by StringBuilder
+//			StringBuilder stringBuilder = new StringBuilder();
+//			if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//				for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+//					stringBuilder.append(plane.getKey());
+//					stringBuilder.append(plane.getValue());
+//					stringBuilder.append("\n");
+//					
+//				}
+//				System.out.println(stringBuilder.toString());
+//			} else {
 //			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 //			System.out.println("Programme terminé.");
-//		}
-
-		// display method by StringBuilder
-//		StringBuilder stringBuilder = new StringBuilder();
-//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-//			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-//				stringBuilder.append(plane.getKey());
-//				stringBuilder.append(plane.getValue());
-//				stringBuilder.append("\n");
-//				
 //			}
-//			System.out.println(stringBuilder.toString());
-//		} else {
-//		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
-//		System.out.println("Programme terminé.");
-//		}
 
-		// display method by a toString() method
-//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-//			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-//				System.out.println(plane.toString());
-//			}
-//		} else {
-//		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
-//		System.out.println("Programme terminé.");
-//		}
-
-		// display method by a while loop + Iterator
-		
-//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-//			Iterator<Map.Entry<Integer, Map<String, Object>>> iterator = planes.entrySet().iterator();
-//			
-//			while(iterator.hasNext()) {
-//				Map.Entry<Integer,Map<String, Object>> entry = iterator.next();
-//				System.out.print(entry.getKey());
-//				System.out.println(entry.getValue());
-//				
-//			}
-//		} else {
+	// display method by a toString() method
+//			if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//				for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+//					System.out.println(plane.toString());
+//				}
+//			} else {
 //			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 //			System.out.println("Programme terminé.");
-//		}
+//			}
+
+	// display method by a while loop + Iterator
 		
-		// display method by a lambda
+//			if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//				Iterator<Map.Entry<Integer, Map<String, Object>>> iterator = planes.entrySet().iterator();
+//				
+//				while(iterator.hasNext()) {
+//					Map.Entry<Integer,Map<String, Object>> entry = iterator.next();
+//					System.out.print(entry.getKey());
+//					System.out.println(entry.getValue());
+//					
+//				}
+//			} else {
+//				System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//				System.out.println("Programme terminé.");
+//			}
+		
+	// display method by a lambda
 		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
 		
 			planes.forEach((planeId, planeCharacteristics) -> {
