@@ -12,6 +12,7 @@ public class Plm {
 		Scanner scan = new Scanner(System.in);
 		String answerForEach;
 		Map<Integer, Map<String, Object>> planes = new HashMap<>();
+		String keyWord;
 
 		// Registration of the various aircraft and their specifications
 		Map<String, Object> a320 = new HashMap<>();
@@ -78,6 +79,8 @@ public class Plm {
 		} while (!answerForEach.equalsIgnoreCase("oui") && !answerForEach.equalsIgnoreCase("o")
 				&& !answerForEach.equalsIgnoreCase("non") && !answerForEach.equalsIgnoreCase("n"));
 
+	//PART 1 of the project	
+		
 	// display method by a for each loop with entrySet()
 //			 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
 //				 for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
@@ -169,6 +172,21 @@ public class Plm {
 			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 			System.out.println("Programme terminé.");
 		}
+		
+	// PART 2 of the project
+		
+			System.out.println("\n");
+			System.out.println("Souhaitez-vous afficher tous les avions contenant ce mot clé ? ");
+			keyWord = scan.nextLine();
+
+			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+				System.out.println(plane.getValue().get("programme"));	
+			}
+		
+		
+		
+		
+		
 		scan.close();
 	}
 }
