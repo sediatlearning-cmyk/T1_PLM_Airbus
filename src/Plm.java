@@ -1,4 +1,6 @@
+import java.nio.file.attribute.AclEntry;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Scanner;
@@ -104,7 +106,8 @@ public class Plm {
 //					 System.out.println("Programme terminé.");
 //				 }
 //				 
-		// display method by a for each loop with entrySet() in loop and with planes.values() in the display
+		// display method by a for each loop with entrySet() in loop and with
+		// planes.values() in the display
 //		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
 //			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
 //				System.out.print(plane.getKey());
@@ -129,7 +132,7 @@ public class Plm {
 //		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 //		System.out.println("Programme terminé.");
 //		}
-		
+
 		// display method by a toString() method
 		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
 			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
@@ -139,12 +142,10 @@ public class Plm {
 		System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 		System.out.println("Programme terminé.");
 		}
-		
-		// display method by a classical for loop
 
 		// display method by a while loop + Iterator
-
+		
 		// display method by a lambda
+		
 	}
-
 }
