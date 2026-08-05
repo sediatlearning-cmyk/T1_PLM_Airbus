@@ -1,10 +1,8 @@
-import java.nio.file.attribute.AclEntry;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Scanner;
-import java.util.Set;
 
 public class Plm {
 
@@ -105,7 +103,7 @@ public class Plm {
 //					 System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 //					 System.out.println("Programme terminé.");
 //				 }
-//				 
+				 
 		// display method by a for each loop with entrySet() in loop and with
 		// planes.values() in the display
 //		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
@@ -145,21 +143,32 @@ public class Plm {
 
 		// display method by a while loop + Iterator
 		
+//		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
+//			Iterator<Map.Entry<Integer, Map<String, Object>>> iterator = planes.entrySet().iterator();
+//			
+//			while(iterator.hasNext()) {
+//				Map.Entry<Integer,Map<String, Object>> entry = iterator.next();
+//				System.out.print(entry.getKey());
+//				System.out.println(entry.getValue());
+//				
+//			}
+//		} else {
+//			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
+//			System.out.println("Programme terminé.");
+//		}
+		
+		// display method by a lambda
 		if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-			Iterator<Map.Entry<Integer, Map<String, Object>>> iterator = planes.entrySet().iterator();
+		
+			planes.forEach((planeId, planeCharacteristics) -> {
+				System.out.print(planeId);
+				System.out.println(planeCharacteristics);
+				});
 			
-			while(iterator.hasNext()) {
-				Map.Entry<Integer,Map<String, Object>> entry = iterator.next();
-				System.out.print(entry.getKey());
-				System.out.println(entry.getValue());
-				
-			}
 		} else {
 			System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
 			System.out.println("Programme terminé.");
 		}
-		
-		// display method by a lambda
-		
+		scan.close();
 	}
 }
