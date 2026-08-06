@@ -13,6 +13,7 @@ public class Plm {
 		String answerForEach;
 		Map<Integer, Map<String, Object>> planes = new HashMap<>();
 		String keyWord;
+		boolean planeFound = false;
 
 		// Registration of the various aircraft and their specifications
 		Map<String, Object> a320 = new HashMap<>();
@@ -180,13 +181,17 @@ public class Plm {
 			keyWord = scan.nextLine();
 
 			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-				System.out.println(plane.getValue().get("programme"));	
+				
+				if( plane.getValue().get("programme").toString().toUpperCase().contains(keyWord.toUpperCase())) {
+					System.out.println(plane);
+					planeFound = true;
+					
+				}
 			}
-		
-		
-		
-		
-		
+			if(planeFound == false) {
+				System.out.println("La saisie ne permet pas l'affichage d'un avion. Aucun avion ne correspond.");
+			}
+			
 		scan.close();
 	}
 }
