@@ -14,6 +14,7 @@ public class Plm {
 		Scanner scan = new Scanner(System.in);
 		String answerForEach;
 		Map<Integer, Map<String, Object>> planes = new HashMap<>();
+		Map<Integer, Map<String, Object>> aircraftsParts = new HashMap<>();
 		String keyWord;
 		boolean planeFound = false;
 
@@ -49,15 +50,15 @@ public class Plm {
 		trainAvant.put("categorie", "Train d'atterissage");
 		trainAvant.put("prix", 850000.0);
 
-		Map<String, Object> AileGauche = new HashMap<>();
-		AileGauche.put("nom", "Aile Gauche");
-		AileGauche.put("categorie", "Structure");
-		AileGauche.put("prix", 9500000.0);
+		Map<String, Object> aileGauche = new HashMap<>();
+		aileGauche.put("nom", "Aile Gauche");
+		aileGauche.put("categorie", "Structure");
+		aileGauche.put("prix", 9500000.0);
 
-		Map<String, Object> AileDroite = new HashMap<>();
-		AileDroite.put("nom", "Aile Droite");
-		AileDroite.put("categorie", "Structure");
-		AileDroite.put("prix", 9500000.0);
+		Map<String, Object> aileDroite = new HashMap<>();
+		aileDroite.put("nom", "Aile Droite");
+		aileDroite.put("categorie", "Structure");
+		aileDroite.put("prix", 9500000.0);
 
 		Map<String, Object> cockpitComplet = new HashMap<>();
 		cockpitComplet.put("nom", "Cockpit complet");
@@ -93,6 +94,23 @@ public class Plm {
 		siegePassager.put("nom", "Siège passager ");
 		siegePassager.put("categorie", "Aménagement cabine");
 		siegePassager.put("prix", 10000.0);
+		
+		// Added each piece in aircraftsParts hashMap<>()
+		aircraftsParts.put(1, moteurGauche);
+		aircraftsParts.put(2, moteurDroit);
+		aircraftsParts.put(3, helice);
+		aircraftsParts.put(4, heliceIncurvee);
+		aircraftsParts.put(5, trainAtterrissagePrincipal);
+		aircraftsParts.put(6, trainAvant);
+		aircraftsParts.put(7, aileGauche);
+		aircraftsParts.put(8, aileDroite);
+		aircraftsParts.put(9, cockpitComplet);
+		aircraftsParts.put(10, radarMeteo);
+		aircraftsParts.put(11, systemeFrein);
+		aircraftsParts.put(12, portePassagerAvant);
+		aircraftsParts.put(13, portePassagerArriere);
+		aircraftsParts.put(14, siegePilote);
+		aircraftsParts.put(15, siegePassager);
 
 		// Registration of the various aircraft and their specifications
 		Map<String, Object> a320 = new HashMap<>();
@@ -315,10 +333,10 @@ public class Plm {
 		do {
 		System.out.println("Souhaitez vous acheter une pièce pour un avion ? ");
 		answer = scan.nextLine();
-		} while(!answerForEach.equalsIgnoreCase("oui") && !answerForEach.equalsIgnoreCase("o")
-				&& !answerForEach.equalsIgnoreCase("non") && !answerForEach.equalsIgnoreCase("n"));
+		} while(!answer.equalsIgnoreCase("oui") && !answer.equalsIgnoreCase("o")
+				&& !answer.equalsIgnoreCase("non") && !answer.equalsIgnoreCase("n"));
 		
-		if (answer.equalsIgnoreCase("oui") && answer.equalsIgnoreCase("o")) {
+		if (answer.equalsIgnoreCase("oui") || answer.equalsIgnoreCase("o")) {
 		
 			System.out.println("Liste des avions : " );
 			System.out.println("A320");
@@ -366,7 +384,7 @@ public class Plm {
 				
 				pieceAnswer = scan.nextInt();
 			} while(pieceAnswer < 1 || pieceAnswer > 15);
-
+			
 		} else {
 			System.out.println("Vous ne souhaitez pas acheter de pièces pour un avion en particulier.");
 			System.out.println("Programme terminé");
