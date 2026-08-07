@@ -351,7 +351,7 @@ public class Plm {
 			
 			do {
 				System.out.println("Pour quel avion ? ");
-				planeAnswer = scan.nextLine().toUpperCase();
+				planeAnswer = scan.nextLine();
 			} while(!planeAnswer.equalsIgnoreCase("A320") &&
 					!planeAnswer.equalsIgnoreCase("A400M") &&
 					!planeAnswer.equalsIgnoreCase("A380") &&
@@ -385,10 +385,29 @@ public class Plm {
 				pieceAnswer = scan.nextInt();
 			} while(pieceAnswer < 1 || pieceAnswer > 15);
 			
+			//searching for the plane in the list of planes and comparing the answer given with the plane in the list
+			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+				planeFound = false;
+				// if plane found
+				if (plane.getValue().get("programme").toString().equalsIgnoreCase(planeAnswer)) {
+					planeFound = true;
+					// Retrieve the list of parts for this aircraft.
+					List<Map<String, Object>> piecesList = (List<Map<String, Object>>) plane.getValue().get("pieces");
+					
+					// add this piece in this aircraft list with confirmation message
+					piecesList.add(aircraftsParts.get(pieceAnswer));
+					System.out.println("La pièce " + aircraftsParts.get(pieceAnswer) + " est ajoutée dans la liste.");
+				}
+			}
+			if (planeFound == false) {
+				System.out.println("La saisie ne permet pas l'affichage de l'avion.");
+			}
+
 		} else {
 			System.out.println("Vous ne souhaitez pas acheter de pièces pour un avion en particulier.");
 			System.out.println("Programme terminé");
 		}
+		
 		scan.close();
 	}
 }
