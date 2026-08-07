@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Scanner;
 
-
 public class Plm {
 
 	public static void main(String[] args) {
@@ -309,6 +308,69 @@ public class Plm {
 
 		// PART 3 of the project
 		
+		String answer;
+		String planeAnswer;
+		int pieceAnswer;
+		
+		do {
+		System.out.println("Souhaitez vous acheter une pièce pour un avion ? ");
+		answer = scan.nextLine();
+		} while(!answerForEach.equalsIgnoreCase("oui") && !answerForEach.equalsIgnoreCase("o")
+				&& !answerForEach.equalsIgnoreCase("non") && !answerForEach.equalsIgnoreCase("n"));
+		
+		if (answer.equalsIgnoreCase("oui") && answer.equalsIgnoreCase("o")) {
+		
+			System.out.println("Liste des avions : " );
+			System.out.println("A320");
+			System.out.println("A400M");
+			System.out.println("A380");
+			System.out.println("A300");
+			System.out.println("A321P2F");
+			System.out.println("ACJ319");
+			System.out.println("A322P2F");
+			System.out.println("A390");
+			System.out.println("A420M");
+			
+			do {
+				System.out.println("Pour quel avion ? ");
+				planeAnswer = scan.nextLine().toUpperCase();
+			} while(!planeAnswer.equalsIgnoreCase("A320") &&
+					!planeAnswer.equalsIgnoreCase("A400M") &&
+					!planeAnswer.equalsIgnoreCase("A380") &&
+					!planeAnswer.equalsIgnoreCase("A300") &&
+					!planeAnswer.equalsIgnoreCase("A321P2F") &&
+					!planeAnswer.equalsIgnoreCase("ACJ319") &&
+					!planeAnswer.equalsIgnoreCase("A322P2F") &&
+					!planeAnswer.equalsIgnoreCase("A390") &&
+					!planeAnswer.equalsIgnoreCase("A420M"));
+			
+			System.out.println("Liste des pièces à choisir : " );
+			System.out.println(" 1 - Moteur Gauche");
+			System.out.println(" 2 - Moteur Droit");
+			System.out.println(" 3 - Hélice droite");
+			System.out.println(" 4 - Hélice incurvée");
+			System.out.println(" 5 - Train d'atterrissage principal");
+			System.out.println(" 6 - Train d'atterrissage Avant");
+			System.out.println(" 7 - Aile Gauche");
+			System.out.println(" 8 - Aile Droite");
+			System.out.println(" 9 - Cockpit complet");
+			System.out.println("10 - Radar météorologique");
+			System.out.println("11 - Système de freinage");
+			System.out.println("12 - Porte passager Avant");
+			System.out.println("13 - Porte passager Arrière");
+			System.out.println("14 - Siège pilote");
+			System.out.println("15 - Siège passager");
+			
+			do{
+				System.out.println("Quelle pièce souhaitez vous acheter pour cet avion ? ");
+				
+				pieceAnswer = scan.nextInt();
+			} while(pieceAnswer < 1 || pieceAnswer > 15);
+
+		} else {
+			System.out.println("Vous ne souhaitez pas acheter de pièces pour un avion en particulier.");
+			System.out.println("Programme terminé");
+		}
 		scan.close();
 	}
 }
