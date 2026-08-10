@@ -353,7 +353,7 @@ public class Plm {
 						// add this piece in this aircraft list with confirmation message
 						piecesList.add(aircraftsParts.get(pieceAnswer));
 						System.out
-								.println("La pièce " + aircraftsParts.get(pieceAnswer) + " est ajoutée dans la liste.");
+						.println("La pièce " + aircraftsParts.get(pieceAnswer) + " est ajoutée dans la liste.");
 						System.out.println(plane.getValue());
 					}
 				}
@@ -381,7 +381,7 @@ public class Plm {
 						// add this piece in this aircraft list with confirmation message
 						piecesList.remove(aircraftsParts.get(pieceAnswer));
 						System.out.println("La pièce " + aircraftsParts.get(pieceAnswer)
-								+ " est supprimée dans la liste de l'avion.");
+						+ " est supprimée dans la liste de l'avion.");
 						System.out.println(plane.getValue());
 					}
 				}
@@ -391,14 +391,22 @@ public class Plm {
 				break;
 			case 5:
 				planeAnswer = questionAircraftChoice(scan);
-				
+
 				for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
 					// if plane found
 					if (plane.getValue().get("programme").toString().equalsIgnoreCase(planeAnswer)) {
 						planeFound = true;
 						// Retrieve the list of parts for this aircraft.
-						List<Map<String, Object>> piecesList = (List<Map<String, Object>>) plane.getValue().get("pieces");
-						System.out.println(plane.getValue());
+						System.out.println("Programme : " + plane.getValue().get("programme"));
+						System.out.println("Type : " + plane.getValue().get("type"));
+						System.out.println("Phase : " + plane.getValue().get("phase"));
+						List<Map<String, Object>> piecesList =	(List<Map<String, Object>>) plane.getValue().get("pieces");
+						for (Map<String, Object> piece : piecesList) {
+							System.out.println("Pièce : " );
+							for (Map.Entry<String, Object> entry : piece.entrySet()) {
+								System.out.println(entry.getKey() + " : " + entry.getValue());
+							}
+						}			
 					}
 				}
 				break;
