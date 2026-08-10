@@ -208,6 +208,7 @@ public class Plm {
 			System.out.println("6 - Quitter");
 			System.out.println("=======================================================");
 
+			System.out.print("Votre choix : ");
 			choice = Integer.parseInt(scan.nextLine());
 
 			switch (choice) {
