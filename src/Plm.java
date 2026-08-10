@@ -7,21 +7,6 @@ import java.util.Map.Entry;
 import java.util.Scanner;
 
 public class Plm {
-	
-	//-------------------------------Functions---------------------------------------------------
-	private static String QuestionToSeeAircraftsList(Scanner scan) {
-		String answerForEach;
-		do {
-
-			System.out.println("Voulez vous voir la liste des avions");
-			answerForEach = scan.nextLine();
-
-		} while (!answerForEach.equalsIgnoreCase("oui") && !answerForEach.equalsIgnoreCase("o")
-				&& !answerForEach.equalsIgnoreCase("non") && !answerForEach.equalsIgnoreCase("n"));
-		return answerForEach;
-	}
-	
-	//------------------------------------------------------------------------------------------
 
 	public static void main(String[] args) {
 
@@ -33,6 +18,8 @@ public class Plm {
 		String keyWord;
 		boolean planeFound = false;
 		int choice;
+		String planeAnswer;
+		int pieceAnswer;
 		
 		// Registration of the various aircraftParts and their specifications
 
@@ -226,7 +213,6 @@ public class Plm {
 		
 		switch (choice) {
 		case 1:
-			String answerForEach = QuestionToSeeAircraftsList(scan);
 			
 			// display method by a for each loop with entrySet()
 			//			 if (answerForEach.equalsIgnoreCase("oui")|| answerForEach.equalsIgnoreCase("o")) {
@@ -308,8 +294,7 @@ public class Plm {
 			//			}
 
 			// display method by a lambda
-			if (answerForEach.equalsIgnoreCase("oui") || answerForEach.equalsIgnoreCase("o")) {
-
+			
 				planes.forEach((planeId, planeCharacteristics) -> {
 					System.out.println(planeId);
 
@@ -320,15 +305,10 @@ public class Plm {
 
 					System.out.println("\n");
 				});
-			} else {
-				System.out.println("Vous avez décidé de ne pas voir la liste des avions.");
-				System.out.println("Programme terminé.");
-			}
 			break;
-			
 		case 2:
 			
-			System.out.println("Souhaitez-vous afficher tous les avions contenant ce mot clé (par ex : A, 320 ou A320) ? ");
+			System.out.println("Saisissez le mot clé (par ex : A, 320 ou A320) ? ");
 			keyWord = scan.nextLine();
 
 			for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
@@ -348,72 +328,13 @@ public class Plm {
 
 			break;
 		case 3:
+			planeAnswer = questionAircraftChoice(scan);
+
+			pieceAnswer = questionPieceChoice(scan);
 			
-			String answer;
-			String planeAnswer;
-			int pieceAnswer;
-
-			do {
-				System.out.println("Souhaitez vous acheter une pièce pour un avion ? ");
-				answer = scan.nextLine();
-			} while(!answer.equalsIgnoreCase("oui") &&
-					!answer.equalsIgnoreCase("o") &&
-					!answer.equalsIgnoreCase("non") &&
-					!answer.equalsIgnoreCase("n"));
-
-			if (answer.equalsIgnoreCase("oui") || answer.equalsIgnoreCase("o")) {
-
-				System.out.println("Liste des avions : " );
-				System.out.println("A320");
-				System.out.println("A400M");
-				System.out.println("A380");
-				System.out.println("A300");
-				System.out.println("A321P2F");
-				System.out.println("ACJ319");
-				System.out.println("A322P2F");
-				System.out.println("A390");
-				System.out.println("A420M");
-
-				do {
-					System.out.println("Pour quel avion ? ");
-					planeAnswer = scan.nextLine();
-				} while(!planeAnswer.equalsIgnoreCase("A320") &&
-						!planeAnswer.equalsIgnoreCase("A400M") &&
-						!planeAnswer.equalsIgnoreCase("A380") &&
-						!planeAnswer.equalsIgnoreCase("A300") &&
-						!planeAnswer.equalsIgnoreCase("A321P2F") &&
-						!planeAnswer.equalsIgnoreCase("ACJ319") &&
-						!planeAnswer.equalsIgnoreCase("A322P2F") &&
-						!planeAnswer.equalsIgnoreCase("A390") &&
-						!planeAnswer.equalsIgnoreCase("A420M"));
-
-				System.out.println("Liste des pièces à choisir : " );
-				System.out.println(" 1 - Moteur Gauche");
-				System.out.println(" 2 - Moteur Droit");
-				System.out.println(" 3 - Hélice droite");
-				System.out.println(" 4 - Hélice incurvée");
-				System.out.println(" 5 - Train d'atterrissage principal");
-				System.out.println(" 6 - Train d'atterrissage Avant");
-				System.out.println(" 7 - Aile Gauche");
-				System.out.println(" 8 - Aile Droite");
-				System.out.println(" 9 - Cockpit complet");
-				System.out.println("10 - Radar météorologique");
-				System.out.println("11 - Système de freinage");
-				System.out.println("12 - Porte passager Avant");
-				System.out.println("13 - Porte passager Arrière");
-				System.out.println("14 - Siège pilote");
-				System.out.println("15 - Siège passager");
-
-				do{
-					
-					System.out.println("Quelle pièce souhaitez vous acheter pour cet avion ? ");
-					pieceAnswer = Integer.parseInt(scan.nextLine());
-					
-				} while(pieceAnswer < 1 || pieceAnswer > 15);
-
+				planeFound = false;
 				//searching for the plane in the list of planes and comparing the answer given with the plane in the list
 				for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
-					planeFound = false;
 					// if plane found
 					if (plane.getValue().get("programme").toString().equalsIgnoreCase(planeAnswer)) {
 						planeFound = true;
@@ -423,45 +344,102 @@ public class Plm {
 						// add this piece in this aircraft list with confirmation message
 						piecesList.add(aircraftsParts.get(pieceAnswer));
 						System.out.println("La pièce " + aircraftsParts.get(pieceAnswer) + " est ajoutée dans la liste.");
+						System.out.println(plane.getValue());
 					}
 				}
 				if (planeFound == false) {
 					System.out.println("La saisie ne permet pas l'affichage de l'avion.");
 				}
-			} else {
-				System.out.println("Vous ne souhaitez pas acheter de pièces pour un avion en particulier.");
-			}
-			break;
 			
+			break;
 		case 4:
+
+			planeAnswer = questionAircraftChoice(scan);
+
+			pieceAnswer = questionPieceChoice(scan);
+				
+				planeFound = false;
+				//searching for the plane in the list of planes and comparing the answer given with the plane in the list
+				for (Entry<Integer, Map<String, Object>> plane : planes.entrySet()) {
+					// if plane found
+					if (plane.getValue().get("programme").toString().equalsIgnoreCase(planeAnswer)) {
+						planeFound = true;
+						// Retrieve the list of parts for this aircraft.
+						List<Map<String, Object>> piecesList = (List<Map<String, Object>>) plane.getValue().get("pieces");
+
+						// add this piece in this aircraft list with confirmation message
+						piecesList.remove(aircraftsParts.get(pieceAnswer));
+						System.out.println("La pièce " + aircraftsParts.get(pieceAnswer) + " est supprimée dans la liste de l'avion.");
+						System.out.println(plane.getValue());
+					}
+				}
+				if (planeFound == false) {
+					System.out.println("La saisie ne permet pas l'affichage de l'avion.");
+				}
 			
-			System.out.println("Souhaitez-vous retirer une pièce de la liste des pièces de cet avion ? ");
-			do {
-				answer = scan.nextLine();
-			} while (!answer.equalsIgnoreCase("oui") &&
-					!answer.equalsIgnoreCase("o") &&
-					!answer.equalsIgnoreCase("non") &&
-					!answer.equalsIgnoreCase("n"));
-
-			if(answer.equalsIgnoreCase("oui")||answer.equalsIgnoreCase("o")){
-
-				do{
-					
-					System.out.println("Quelle pièce souhaitez-vous retirer pour cet avion ? ");
-					pieceAnswer = Integer.parseInt(scan.nextLine());
-					
-				} while (pieceAnswer < 1 || pieceAnswer > 15);
-			}
 			break;
-
 		default:
 			
-			 System.out.println("Programme terminé.");
 			break;
 		}
+		 System.out.println("Programme terminé.");
 		scan.nextLine();
 		scan.close();
 	}
 
-	
+	private static int questionPieceChoice(Scanner scan) {
+		int pieceAnswer;
+		System.out.println("Liste des pièces à choisir : " );
+		System.out.println(" 1 - Moteur Gauche");
+		System.out.println(" 2 - Moteur Droit");
+		System.out.println(" 3 - Hélice droite");
+		System.out.println(" 4 - Hélice incurvée");
+		System.out.println(" 5 - Train d'atterrissage principal");
+		System.out.println(" 6 - Train d'atterrissage Avant");
+		System.out.println(" 7 - Aile Gauche");
+		System.out.println(" 8 - Aile Droite");
+		System.out.println(" 9 - Cockpit complet");
+		System.out.println("10 - Radar météorologique");
+		System.out.println("11 - Système de freinage");
+		System.out.println("12 - Porte passager Avant");
+		System.out.println("13 - Porte passager Arrière");
+		System.out.println("14 - Siège pilote");
+		System.out.println("15 - Siège passager");
+
+		do{
+			
+			System.out.println("Quelle pièce souhaitez-vous retirer pour cet avion ? ");
+			pieceAnswer = Integer.parseInt(scan.nextLine());
+			
+		} while (pieceAnswer < 1 || pieceAnswer > 15);
+		return pieceAnswer;
+	}
+
+	private static String questionAircraftChoice(Scanner scan) {
+		String planeAnswer;
+		System.out.println("Liste des avions : " );
+		System.out.println("A320");
+		System.out.println("A400M");
+		System.out.println("A380");
+		System.out.println("A300");
+		System.out.println("A321P2F");
+		System.out.println("ACJ319");
+		System.out.println("A322P2F");
+		System.out.println("A390");
+		System.out.println("A420M");
+
+		do {
+			System.out.println("Pour quel avion ? ");
+			planeAnswer = scan.nextLine();
+		} while(!planeAnswer.equalsIgnoreCase("A320") &&
+				!planeAnswer.equalsIgnoreCase("A400M") &&
+				!planeAnswer.equalsIgnoreCase("A380") &&
+				!planeAnswer.equalsIgnoreCase("A300") &&
+				!planeAnswer.equalsIgnoreCase("A321P2F") &&
+				!planeAnswer.equalsIgnoreCase("ACJ319") &&
+				!planeAnswer.equalsIgnoreCase("A322P2F") &&
+				!planeAnswer.equalsIgnoreCase("A390") &&
+				!planeAnswer.equalsIgnoreCase("A420M"));
+		return planeAnswer;
+	}
 }
