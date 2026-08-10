@@ -45,6 +45,7 @@ Thumbs.db
 *.jar
 *.war
 *.ear
+*.pdf
 
 # ============================================================================
 # IntelliJ (au cas où le projet est ouvert avec IntelliJ un jour)
